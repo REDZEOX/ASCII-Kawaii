@@ -5,8 +5,4 @@ html, body {
 }
 body { display: grid; place-items: center; }
 #source { display: none; }
-#screen {
-  display: block;
-  width: 100vw; height: 100vh;
-  background: #000;
-}
+#screen { display: block; width: 100vw; height: 100vh; background: #000; }

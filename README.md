@@ -1,40 +1,25 @@
 # ASCII-Eyes
 
-A minimal GitHub Pages site that turns MP4 video frames into animated ASCII characters. The page is black with no visible controls or text.
+Minimal black GitHub Pages site that renders MP4 videos as animated ASCII characters in the browser.
 
-## Add your videos
+## Included videos
+Eight supplied MP4 videos are already in `videos/` and listed in `videos.js`.
 
-1. Put your MP4 files in the `videos/` folder.
-2. Open `videos.js`.
-3. Add each exact filename to `window.ASCII_VIDEOS`, for example:
+## Add more videos
+1. Copy MP4 files into `videos/`.
+2. Add each exact filename to the `window.ASCII_VIDEOS` array in `videos.js`.
+3. Upload the updated project to GitHub.
 
-```js
-window.ASCII_VIDEOS = [
-  "eyes.mp4",
-  "clip-002.mp4",
-  "clip-003.mp4"
-];
-```
+The page randomly chooses a video on each page load, avoids the last selected filename where browser storage is available, and loops the selected video. Audio is muted for mobile autoplay.
 
-4. Save and upload the files to your GitHub repository.
-
-The site randomly chooses a video when the page loads and avoids choosing the same filename twice in a row (where browser storage is available). The chosen video loops.
-
-## Publish with GitHub Pages
-
-1. Create a repository named `ASCII-Eyes`.
-2. Upload `index.html`, `style.css`, `app.js`, `videos.js`, `README.md`, and the `videos/` folder.
-3. In **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. After GitHub Pages publishes, open:
-
-`https://redzeox.github.io/ASCII-Eyes/`
-
-Replace `redzeox` if your GitHub username is different.
+## Publish
+1. Create a GitHub repository named `ASCII-Eyes`.
+2. Upload the contents of this folder to the repository root.
+3. Go to **Settings → Pages**.
+4. Select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
+5. Open `https://redzeox.github.io/ASCII-Eyes/` (replace `redzeox` with your GitHub username if needed).
 
 ## Notes
-
-- This is a browser-side conversion: the MP4 is decoded locally by the visitor's browser and drawn as ASCII characters.
-- Videos are muted so autoplay can work on mobile browsers.
-- Add only filenames that exist in `videos/`. Filenames are case-sensitive on GitHub Pages.
-- GitHub has repository and individual-file size limits. 100+ videos may exceed practical GitHub storage/bandwidth limits; consider Git LFS or external video hosting if the collection is large. Git LFS is not a drop-in solution for GitHub Pages delivery, so test your hosting arrangement before uploading the whole library.
-- For best performance, use reasonably compressed MP4 files. The ASCII render is capped at about 22 frames per second.
+- Conversion happens live in the visitor's browser; MP4s are not pre-converted.
+- Use compressed MP4s for smoother performance. The renderer targets about 22 ASCII frames per second.
+- GitHub repository size and bandwidth limits matter as the library grows. Eight videos are included here; for 100+ large clips, consider external video hosting/CDN rather than committing every large MP4 to the repository.
